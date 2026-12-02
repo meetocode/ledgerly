@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Tag in the source repo, e.g. v0.0.1
+        description: Tag in the source repo, e.g. v0.0.1 or v0.0.1-beta.1
         required: true
         type: string
 
@@ -38,18 +38,24 @@ jobs:
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
       version: ${{ steps.tag.outputs.version }}
+      build_name: ${{ steps.tag.outputs.build_name }}
     steps:
       - name: Validate tag
         id: tag
         env:
           RAW_TAG: ${{ github.event.client_payload.tag || inputs.tag }}
         run: |
-          if [[ ! "$RAW_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::Tag must look like v1.2.3"
+          if [[ ! "$RAW_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]]; then
+            echo "::error::Tag must look like v1.2.3 or v1.2.3-beta.1"
             exit 1
           fi
+          version="${RAW_TAG#v}"
           echo "tag=$RAW_TAG" >> "$GITHUB_OUTPUT"
-          echo "version=${RAW_TAG#v}" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          # Flutter's build name, the Windows file version and Inno's
+          # AppVersion stay X.Y.Z. The beta suffix is compiled in with
+          # --dart-define=LEDGERLY_VERSION, which is what the update check reads.
+          echo "build_name=${version%%-beta.*}" >> "$GITHUB_OUTPUT"
 
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,10 +84,12 @@ jobs:
           TAG: ${{ steps.tag.outputs.tag }}
           VERSION: ${{ steps.tag.outputs.version }}
         run: |
+          pre=()
+          if [[ "$VERSION" == *-beta.* ]]; then pre=(--prerelease); fi
           if gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName --jq '.[].tagName' | grep -qx "$TAG"; then
             echo "Release $TAG already exists; its files will be replaced."
           else
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft "${pre[@]}" \
               --title "Ledgerly $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
           fi
 
@@ -95,6 +103,7 @@ jobs:
     env:
       TAG: ${{ needs.prepare.outputs.tag }}
       VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD_NAME: ${{ needs.prepare.outputs.build_name }}
       BUILD_NUMBER: ${{ github.run_number }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -113,7 +122,7 @@ jobs:
 
       - name: Build
         run: |
-          flutter build windows --release --build-name $env:VERSION --build-number $env:BUILD_NUMBER *> build.log
+          flutter build windows --release --build-name $env:BUILD_NAME --build-number $env:BUILD_NUMBER --dart-define=LEDGERLY_VERSION=$env:VERSION *> build.log
           if ($LASTEXITCODE -ne 0) { Get-Content build.log -Tail 40; exit 1 }
 
       - name: Package
@@ -122,7 +131,7 @@ jobs:
           Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath dist\Ledgerly-windows-x64-portable.zip
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
-          & $iscc /Q "/DAppVersion=$env:VERSION" packaging\windows\ledgerly.iss
+          & $iscc /Q "/DAppVersion=$env:BUILD_NAME" packaging\windows\ledgerly.iss
           if ($LASTEXITCODE -ne 0) { exit 1 }
           Copy-Item build\installer\Ledgerly-Setup.exe dist\
 
@@ -136,6 +145,7 @@ jobs:
     env:
       TAG: ${{ needs.prepare.outputs.tag }}
       VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD_NAME: ${{ needs.prepare.outputs.build_name }}
       BUILD_NUMBER: ${{ github.run_number }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -159,7 +169,7 @@ jobs:
 
       - name: Build
         run: |
-          flutter build linux --release --build-name "$VERSION" --build-number "$BUILD_NUMBER" > build.log 2>&1 \
+          flutter build linux --release --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" > build.log 2>&1 \
             || { tail -n 40 build.log; exit 1; }
 
       - name: Package and upload
@@ -175,6 +185,7 @@ jobs:
     env:
       TAG: ${{ needs.prepare.outputs.tag }}
       VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD_NAME: ${{ needs.prepare.outputs.build_name }}
       BUILD_NUMBER: ${{ github.run_number }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -193,7 +204,7 @@ jobs:
 
       - name: Build (unsigned)
         run: |
-          flutter build ios --release --no-codesign --build-name "$VERSION" --build-number "$BUILD_NUMBER" > build.log 2>&1 \
+          flutter build ios --release --no-codesign --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" > build.log 2>&1 \
             || { tail -n 40 build.log; exit 1; }
 
       - name: Package and upload
@@ -225,9 +236,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/dist"
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/dist" --pattern 'Ledgerly-*'
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > "$RUNNER_TEMP/notes.md"
+          # A stable manifest lists stable releases. A beta manifest also
+          # lists pre-releases, so beta notes are not dropped.
+          if [[ "$VERSION" == *-beta.* ]]; then
+            filter='.draft == false'
+          else
+            filter='.draft == false and .prerelease == false'
+          fi
           gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
-            --jq '.[] | select(.draft == false and .prerelease == false)
-                      | {version: (.tag_name | ltrimstr("v")), date: .published_at[0:10], notes: .body}' \
+            --jq ".[] | select(${filter}) | {version: (.tag_name | ltrimstr(\"v\")), date: .published_at[0:10], notes: .body}" \
             | jq -s . > "$RUNNER_TEMP/releases.json"
 
       - name: Sign manifest
@@ -255,5 +272,20 @@ jobs:
 
       - name: Upload manifest
         run: |
-          gh release upload "$TAG" "$RUNNER_TEMP/manifest/latest.json" \
-            "$RUNNER_TEMP/manifest/latest.json.sig" --clobber --repo "$GITHUB_REPOSITORY"
+          if [[ "$VERSION" == *-beta.* ]]; then
+            # beta.json sits on the pre-release, and also on the current
+            # stable release. The app reads releases/latest/download/beta.json,
+            # and GitHub's latest alias skips pre-releases.
+            gh release upload "$TAG" "$RUNNER_TEMP/manifest/beta.json" \
+              "$RUNNER_TEMP/manifest/beta.json.sig" --clobber --repo "$GITHUB_REPOSITORY"
+            stable="$(gh release list --repo "$GITHUB_REPOSITORY" \
+              --exclude-pre-releases --exclude-drafts --limit 1 \
+              --json tagName --jq '.[0].tagName')"
+            if [[ -n "$stable" && "$stable" != "null" ]]; then
+              gh release upload "$stable" "$RUNNER_TEMP/manifest/beta.json" \
+                "$RUNNER_TEMP/manifest/beta.json.sig" --clobber --repo "$GITHUB_REPOSITORY"
+            fi
+          else
+            gh release upload "$TAG" "$RUNNER_TEMP/manifest/latest.json" \
+              "$RUNNER_TEMP/manifest/latest.json.sig" --clobber --repo "$GITHUB_REPOSITORY"
+          fi
