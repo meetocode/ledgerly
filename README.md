@@ -8,6 +8,7 @@
 <a href="https://github.com/meetocode/ledgerly/releases/latest"><img src="https://img.shields.io/github/v/release/meetocode/ledgerly?style=flat-square&label=release&color=AD8526" alt="Latest release"></a>
 <img src="https://img.shields.io/badge/platforms-Windows%20%C2%B7%20Linux%20%C2%B7%20iPhone-0F1B33?style=flat-square" alt="Platforms: Windows, Linux, iPhone">
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-free%20to%20use-0F1B33?style=flat-square" alt="Licence: free to use"></a>
+<a href="https://meetocode.github.io/ledgerly/"><img src="https://img.shields.io/badge/website-meetocode.github.io%2Fledgerly-0F1B33?style=flat-square" alt="Website: meetocode.github.io/ledgerly"></a>
 
 </div>
 
