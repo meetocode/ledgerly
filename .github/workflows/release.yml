@@ -121,8 +121,12 @@ jobs:
           cache: true
 
       - name: Build
+        env:
+          # Opt-in error reports (ADR-0005 in the source repo). Empty when
+          # the secret is not set, and the app then hides the switch.
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
         run: |
-          flutter build windows --release --build-name $env:BUILD_NAME --build-number $env:BUILD_NUMBER --dart-define=LEDGERLY_VERSION=$env:VERSION *> build.log
+          flutter build windows --release --build-name $env:BUILD_NAME --build-number $env:BUILD_NUMBER --dart-define=LEDGERLY_VERSION=$env:VERSION --dart-define=LEDGERLY_SENTRY_DSN=$env:SENTRY_DSN *> build.log
           if ($LASTEXITCODE -ne 0) { Get-Content build.log -Tail 40; exit 1 }
 
       - name: Package
@@ -168,8 +172,10 @@ jobs:
           cache: true
 
       - name: Build
+        env:
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
         run: |
-          flutter build linux --release --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" > build.log 2>&1 \
+          flutter build linux --release --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" --dart-define=LEDGERLY_SENTRY_DSN="$SENTRY_DSN" > build.log 2>&1 \
             || { tail -n 40 build.log; exit 1; }
 
       - name: Package and upload
@@ -203,8 +209,10 @@ jobs:
           cache: true
 
       - name: Build (unsigned)
+        env:
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
         run: |
-          flutter build ios --release --no-codesign --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" > build.log 2>&1 \
+          flutter build ios --release --no-codesign --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" --dart-define=LEDGERLY_SENTRY_DSN="$SENTRY_DSN" > build.log 2>&1 \
             || { tail -n 40 build.log; exit 1; }
 
       - name: Package and upload
