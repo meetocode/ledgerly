@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/features-dark.svg">
-  <img src="assets/features-light.svg" alt="Ledgerly features: see where you stand; every account in one place; import bank statements; categories, sorted for you; transfers between accounts; insights from your own data; XP, levels and achievements; find anything; four themes, light or dark; private by design" width="880">
+  <img src="assets/features-light.svg" alt="Ledgerly features: see where you stand; every account in one place; import bank statements; categories, sorted for you; transfers between accounts; budgets and a monthly cap; insights from your own data; XP, levels and achievements; find anything; four themes, light or dark; private by design" width="880">
 </picture>
 
 ## Install
