@@ -57,6 +57,22 @@ jobs:
           # --dart-define=LEDGERLY_VERSION, which is what the update check reads.
           echo "build_name=${version%%-beta.*}" >> "$GITHUB_OUTPUT"
 
+      # Ledgerly is cloud only: a build without the server's address or app
+      # key can't sign anyone in, so stop here instead of shipping it.
+      - name: Ledgerly Cloud secrets are set
+        env:
+          LEDGERLY_CLOUD_URL: ${{ secrets.LEDGERLY_CLOUD_URL }}
+          LEDGERLY_CLOUD_KEY: ${{ secrets.LEDGERLY_CLOUD_KEY }}
+        run: |
+          if [[ -z "$LEDGERLY_CLOUD_URL" || -z "$LEDGERLY_CLOUD_KEY" ]]; then
+            echo "::error::Add the LEDGERLY_CLOUD_URL and LEDGERLY_CLOUD_KEY secrets to this repo (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          if [[ "$LEDGERLY_CLOUD_URL" != https://* ]]; then
+            echo "::error::LEDGERLY_CLOUD_URL must start with https://"
+            exit 1
+          fi
+
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -125,8 +141,10 @@ jobs:
           # Opt-in error reports (ADR-0005 in the source repo). Empty when
           # the secret is not set, and the app then hides the switch.
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          LEDGERLY_CLOUD_URL: ${{ secrets.LEDGERLY_CLOUD_URL }}
+          LEDGERLY_CLOUD_KEY: ${{ secrets.LEDGERLY_CLOUD_KEY }}
         run: |
-          flutter build windows --release --build-name $env:BUILD_NAME --build-number $env:BUILD_NUMBER --dart-define=LEDGERLY_VERSION=$env:VERSION --dart-define=LEDGERLY_SENTRY_DSN=$env:SENTRY_DSN *> build.log
+          flutter build windows --release --build-name $env:BUILD_NAME --build-number $env:BUILD_NUMBER --dart-define=LEDGERLY_VERSION=$env:VERSION --dart-define=LEDGERLY_SENTRY_DSN=$env:SENTRY_DSN --dart-define=LEDGERLY_CLOUD_URL=$env:LEDGERLY_CLOUD_URL --dart-define=LEDGERLY_CLOUD_KEY=$env:LEDGERLY_CLOUD_KEY *> build.log
           if ($LASTEXITCODE -ne 0) { Get-Content build.log -Tail 40; exit 1 }
 
       - name: Package
@@ -174,8 +192,10 @@ jobs:
       - name: Build
         env:
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          LEDGERLY_CLOUD_URL: ${{ secrets.LEDGERLY_CLOUD_URL }}
+          LEDGERLY_CLOUD_KEY: ${{ secrets.LEDGERLY_CLOUD_KEY }}
         run: |
-          flutter build linux --release --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" --dart-define=LEDGERLY_SENTRY_DSN="$SENTRY_DSN" > build.log 2>&1 \
+          flutter build linux --release --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" --dart-define=LEDGERLY_SENTRY_DSN="$SENTRY_DSN" --dart-define=LEDGERLY_CLOUD_URL="$LEDGERLY_CLOUD_URL" --dart-define=LEDGERLY_CLOUD_KEY="$LEDGERLY_CLOUD_KEY" > build.log 2>&1 \
             || { tail -n 40 build.log; exit 1; }
 
       - name: Package and upload
@@ -211,8 +231,10 @@ jobs:
       - name: Build (unsigned)
         env:
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          LEDGERLY_CLOUD_URL: ${{ secrets.LEDGERLY_CLOUD_URL }}
+          LEDGERLY_CLOUD_KEY: ${{ secrets.LEDGERLY_CLOUD_KEY }}
         run: |
-          flutter build ios --release --no-codesign --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" --dart-define=LEDGERLY_SENTRY_DSN="$SENTRY_DSN" > build.log 2>&1 \
+          flutter build ios --release --no-codesign --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" --dart-define=LEDGERLY_SENTRY_DSN="$SENTRY_DSN" --dart-define=LEDGERLY_CLOUD_URL="$LEDGERLY_CLOUD_URL" --dart-define=LEDGERLY_CLOUD_KEY="$LEDGERLY_CLOUD_KEY" > build.log 2>&1 \
             || { tail -n 40 build.log; exit 1; }
 
       - name: Package and upload
