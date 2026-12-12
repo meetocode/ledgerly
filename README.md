@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Ledgerly. Every cent, accounted for. A private finance tracker for Windows, Linux and iPhone." width="880">
+  <img src="assets/banner-light.svg" alt="Ledgerly. Every cent, accounted for. A personal finance tracker for Windows, Linux and iPhone." width="880">
 </picture>
 
 <a href="https://github.com/meetocode/ledgerly/releases/latest"><img src="https://img.shields.io/github/v/release/meetocode/ledgerly?style=flat-square&label=release&color=AD8526" alt="Latest release"></a>
@@ -33,8 +33,17 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/features-dark.svg">
-  <img src="assets/features-light.svg" alt="Ledgerly features: see where you stand; every account in one place; import bank statements; categories, sorted for you; transfers between accounts; budgets and a monthly cap; insights from your own data; XP, levels and achievements; find anything; four themes, light or dark; private by design" width="880">
+  <img src="assets/features-light.svg" alt="Ledgerly features: see where you stand; every account in one place; import bank statements; categories, sorted for you; transfers between accounts; budgets and a monthly cap; insights from your own data; XP, levels and achievements; find anything; four themes, light or dark; the same ledger on every device, synced through Ledgerly Cloud" width="880">
 </picture>
+
+## Your account and data
+
+Ledgerly keeps your ledger in your Ledgerly Cloud account, so you can sign in on your computer or iPhone and see the same accounts, transactions and budgets. Ledgerly Cloud also works out your Insights and XP.
+
+- **You need an internet connection.** There's no offline mode. While you're offline, Ledgerly shows a notice with **Try again**.
+- **Sign up with a username and password.** No email is needed. Save the Recovery Key you're shown: it's the only way to set a new password if you forget yours.
+- **How it's protected.** The app talks to Ledgerly Cloud over an encrypted connection, and the text in your ledger is encrypted where it's stored. Ledgerly Cloud reads your ledger to work out Insights and XP, so it isn't end-to-end encrypted.
+- **Coming from 0.1.6 or earlier?** Ledgers kept on your device by earlier releases aren't moved to Ledgerly Cloud. Export them as CSV before you update, then import them into your new account.
 
 ## Install
 
@@ -43,13 +52,12 @@
 
 1. Download and run `Ledgerly-Setup.exe`. No administrator rights are needed.
 2. Ledgerly isn't code-signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
-3. Installing a newer version over an older one keeps your data.
+3. Sign up, or sign in if you already have an account.
 4. The installed app keeps itself up to date: it checks once a day (you can turn this off in Settings › About), downloads the update, checks it is genuine, and installs it when you restart or close Ledgerly. The portable zip, Linux and iPhone builds tell you when an update is out and link here.
 
-> [!WARNING]
-> **Uninstalling deletes your data.** Uninstalling Ledgerly (Settings › Apps) permanently deletes all Ledgerly data on the computer, including every user's ledger, after asking you to confirm. Your Recovery Key can't bring it back.
+Uninstalling Ledgerly (Settings › Apps) removes the app and its settings from the computer. Your ledger stays in your Ledgerly Cloud account.
 
-The portable zip needs no install: unzip it and run `ledgerly.exe`. It uses the same data folder, `%APPDATA%\Ledgerly\Ledgerly`.
+The portable zip needs no install: unzip it and run `ledgerly.exe`.
 
 </details>
 
@@ -62,7 +70,7 @@ mkdir ledgerly && tar -xzf Ledgerly-linux-x64.tar.gz -C ledgerly
 ./ledgerly/ledgerly
 ```
 
-Your data is in `~/.local/share/app.ledgerly.ledgerly/`. Delete that folder to remove it.
+Then sign up, or sign in if you already have an account.
 
 </details>
 
@@ -76,8 +84,7 @@ The iPhone build isn't on the App Store. You install it from a Windows or Mac co
 3. On the iPhone: **Settings › General › VPN & Device Management**, trust your Apple ID's developer profile. Then turn on **Settings › Privacy & Security › Developer Mode** and restart when asked.
 4. With a free Apple ID the app stops opening after 7 days. Install it again the same way.
 
-> [!IMPORTANT]
-> Installing over the existing app keeps your data, but deleting the app deletes its data.
+Deleting the app from the iPhone doesn't delete your ledger. Install it again and sign in.
 
 </details>
 
