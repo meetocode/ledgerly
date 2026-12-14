@@ -49,7 +49,7 @@
   <div><svg class="i"><use href="#ph-user-circle"/></svg><p><b>Your own account</b><span>Sign up with a username and password. No email needed.</span></p></div>
   <div><svg class="i"><use href="#ph-wifi-high"/></svg><p><b>Needs the internet</b><span>Your ledger is in Ledgerly Cloud, so Ledgerly needs a connection.</span></p></div>
   <div><svg class="i"><use href="#ph-lock-key"/></svg><p><b>Encrypted connection</b><span>The app talks to Ledgerly Cloud over an encrypted connection.</span></p></div>
-  <div><svg class="i"><use href="#ph-key"/></svg><p><b>Recovery Key</b><span>Your way back in if you forget your password.</span></p></div>
+  <div><svg class="i"><use href="#ph-key"/></svg><p><b>Two-factor sign-in</b><span>Your password and a code from your authenticator app, with backup codes if you lose your phone.</span></p></div>
 </div></section>
 
 <section class="band" id="features"><div class="wrap">
@@ -95,7 +95,7 @@
       <ol class="steps">
         <li><b>Download and run <code>Ledgerly-Setup.exe</code>.</b> No administrator rights are needed.</li>
         <li><b>Windows may say "Windows protected your PC".</b> Ledgerly isn't code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</li>
-        <li><b>Sign up and save your Recovery Key.</b> It is the only way back in if you forget your password. Already have an account? Sign in.</li>
+        <li><b>Sign up, add Ledgerly to your authenticator app and save your backup codes.</b> They are your way back in if you lose your phone or forget your password. Already have an account? Sign in.</li>
         <li><b>That's it. Ledgerly keeps itself up to date.</b> It checks once a day, verifies the download and installs it when you restart. You can turn this off in Settings › About.</li>
       </ol>
       <p class="fine" style="margin-top:18px">Prefer nothing installed? <a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-windows-x64-portable.zip">Download the portable zip</a>, unzip it and run <code>ledgerly.exe</code>.</p>
@@ -105,7 +105,7 @@
       <ol class="steps">
         <li><b>Install the two libraries Ledgerly needs</b> (Debian, Ubuntu and similar).</li>
         <li><b>Unpack and run it.</b></li>
-        <li><b>Sign up, or sign in, and save your Recovery Key.</b></li>
+        <li><b>Sign up, or sign in, with your authenticator app, and save your backup codes.</b></li>
       </ol>
       <div class="code" style="margin-top:16px"><button class="btn ghost copy" type="button">Copy</button><span class="c"># 1. Libraries</span>
 sudo apt install libgtk-3-0 libssl3
@@ -122,7 +122,7 @@ mkdir ledgerly && tar -xzf Ledgerly-linux-x64.tar.gz -C ledgerly
   <details><summary>Is Ledgerly free?</summary><p>Yes. Download it, sign up and use it. There's nothing to pay.</p></details>
   <details><summary>Where is my data kept?</summary><p>In your Ledgerly Cloud account, so the same ledger is there on every computer you sign in on. The app talks to Ledgerly Cloud over an encrypted connection, and the text in your ledger is encrypted where it's stored. Ledgerly Cloud reads your ledger to work out Insights and XP, so it isn't end-to-end encrypted.</p></details>
   <details><summary>Does it need the internet?</summary><p>Yes. Your ledger is kept in Ledgerly Cloud, so Ledgerly needs a connection to sign in and to show or change anything. There's no offline mode: while you're offline it shows a notice with Try again. It also checks for updates, which you can turn off. When a new user is set up it sends one anonymous note (a random ID, the Ledgerly version and your operating system, never your name or anything in your ledger) so we know someone joined; you can turn that off in Settings. Error reports are off unless you switch them on.</p></details>
-  <details><summary>What if I forget my password?</summary><p>Use the Recovery Key you saved when you signed up to choose a new password. Ledgerly accounts have no email, so the Recovery Key is the only way back in.</p></details>
+  <details><summary>What if I forget my password?</summary><p>On Sign in, choose <b>Forgot password?</b> and enter your username and one of the backup codes you saved when you signed up, then choose a new password. Ledgerly accounts have no email, so the backup codes are the only way back in.</p></details>
   <details><summary>Can more than one person use it on the same computer?</summary><p>Yes. Each person signs up for their own account and signs in with it.</p></details>
   <details><summary>I used Ledgerly before 0.1.7. What happens to my data?</summary><p>Ledgers kept on your computer by earlier releases aren't moved to Ledgerly Cloud. To keep that data, export it as CSV from your current release before you update, then import it into your new account.</p></details>
 </div></section>

@@ -41,7 +41,7 @@
 Ledgerly keeps your ledger in your Ledgerly Cloud account, so you can sign in on your computer or iPhone and see the same accounts, transactions and budgets. Ledgerly Cloud also works out your Insights and XP.
 
 - **You need an internet connection.** There's no offline mode. While you're offline, Ledgerly shows a notice with **Try again**.
-- **Sign up with a username and password.** No email is needed. Save the Recovery Key you're shown: it's the only way to set a new password if you forget yours.
+- **Sign up with a username, a password and an authenticator app.** No email is needed. Every sign-in asks for your password and a code from the app (Google Authenticator, Microsoft Authenticator, 2FAS, 1Password and others work). Save the 10 backup codes you're shown: each one signs you in once if you lose your phone, and one resets a forgotten password.
 - **How it's protected.** The app talks to Ledgerly Cloud over an encrypted connection, and the text in your ledger is encrypted where it's stored. Ledgerly Cloud reads your ledger to work out Insights and XP, so it isn't end-to-end encrypted.
 - **Coming from 0.1.6 or earlier?** Ledgers kept on your device by earlier releases aren't moved to Ledgerly Cloud. Export them as CSV before you update, then import them into your new account.
 
