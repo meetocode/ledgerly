@@ -137,20 +137,26 @@ jobs:
 
       - name: Build
         env:
-          # Opt-in error reports (ADR-0005 in the source repo). Empty when
-          # the secret is not set, and the app then hides the switch.
-          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
           LEDGERLY_CLOUD_URL: ${{ secrets.LEDGERLY_CLOUD_URL }}
         run: |
-          flutter build windows --release --build-name $env:BUILD_NAME --build-number $env:BUILD_NUMBER --dart-define=LEDGERLY_VERSION=$env:VERSION --dart-define=LEDGERLY_SENTRY_DSN=$env:SENTRY_DSN --dart-define=LEDGERLY_CLOUD_URL=$env:LEDGERLY_CLOUD_URL *> build.log
+          flutter build windows --release --build-name $env:BUILD_NAME --build-number $env:BUILD_NUMBER --dart-define=LEDGERLY_VERSION=$env:VERSION --dart-define=LEDGERLY_CLOUD_URL=$env:LEDGERLY_CLOUD_URL *> build.log
           if ($LASTEXITCODE -ne 0) { Get-Content build.log -Tail 40; exit 1 }
 
       - name: Package
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
           Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath dist\Ledgerly-windows-x64-portable.zip
-          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          # Inno Setup 7.1.1, pinned by version and SHA-256. ledgerly.iss
+          # needs 7.x for its one-screen window; the runner image ships 6.x.
+          # The Tools.InnoSetup NuGet package holds the same compiler files
+          # as the official installer, with no install step.
+          $innoVersion = '7.1.1'
+          $innoSha256 = '116cc1548c861f2f9bb9aef9b3017ed834e49804b6435853a8b6ba2e8f76ba67'
+          $innoZip = Join-Path $env:RUNNER_TEMP 'innosetup.zip'
+          Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/tools.innosetup/$innoVersion/tools.innosetup.$innoVersion.nupkg" -OutFile $innoZip
+          if ((Get-FileHash $innoZip -Algorithm SHA256).Hash -ne $innoSha256) { Write-Error "Inno Setup $innoVersion package hash mismatch"; exit 1 }
+          Expand-Archive $innoZip (Join-Path $env:RUNNER_TEMP 'innosetup')
+          $iscc = Join-Path $env:RUNNER_TEMP 'innosetup\tools\ISCC.exe'
           & $iscc /Q "/DAppVersion=$env:BUILD_NAME" packaging\windows\ledgerly.iss
           if ($LASTEXITCODE -ne 0) { exit 1 }
           Copy-Item build\installer\Ledgerly-Setup.exe dist\
@@ -189,10 +195,9 @@ jobs:
 
       - name: Build
         env:
-          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
           LEDGERLY_CLOUD_URL: ${{ secrets.LEDGERLY_CLOUD_URL }}
         run: |
-          flutter build linux --release --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" --dart-define=LEDGERLY_SENTRY_DSN="$SENTRY_DSN" --dart-define=LEDGERLY_CLOUD_URL="$LEDGERLY_CLOUD_URL" > build.log 2>&1 \
+          flutter build linux --release --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" --dart-define=LEDGERLY_CLOUD_URL="$LEDGERLY_CLOUD_URL" > build.log 2>&1 \
             || { tail -n 40 build.log; exit 1; }
 
       - name: Package and upload
@@ -227,10 +232,9 @@ jobs:
 
       - name: Build (unsigned)
         env:
-          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
           LEDGERLY_CLOUD_URL: ${{ secrets.LEDGERLY_CLOUD_URL }}
         run: |
-          flutter build ios --release --no-codesign --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" --dart-define=LEDGERLY_SENTRY_DSN="$SENTRY_DSN" --dart-define=LEDGERLY_CLOUD_URL="$LEDGERLY_CLOUD_URL" > build.log 2>&1 \
+          flutter build ios --release --no-codesign --build-name "$BUILD_NAME" --build-number "$BUILD_NUMBER" --dart-define=LEDGERLY_VERSION="$VERSION" --dart-define=LEDGERLY_CLOUD_URL="$LEDGERLY_CLOUD_URL" > build.log 2>&1 \
             || { tail -n 40 build.log; exit 1; }
 
       - name: Package and upload
