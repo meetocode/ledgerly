@@ -11,7 +11,7 @@ const input = document.getElementById('q');
 let releases = [], kindFilter = 'all', query = '';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const kindOf = h => /^(new|feature)/i.test(h) ? 'new' : /^improv/i.test(h) ? 'imp' : /^fix/i.test(h) ? 'fix' : 'etc';
+const kindOf = h => /^(new|feature)/i.test(h) ? 'new' : /^(improv|changed)/i.test(h) ? 'imp' : /^fix/i.test(h) ? 'fix' : 'etc';
 const label = h => /^feature/i.test(h) ? 'New' : h;
 const ver = t => t.replace(/^v/, '');
 const anchor = t => 'v' + ver(t).replace(/\./g, '-');

@@ -5,25 +5,17 @@ const ua = navigator.userAgent;
 const linux = /Linux|X11/i.test(ua) && !/Android/i.test(ua) && !/Windows/i.test(ua);
 
 // Lead with the visitor's own platform (the HTML defaults to Windows).
-const p = document.querySelector('[data-dl=primary]'), o = document.querySelector('[data-dl=other]');
-if (linux && p && o) {
-  const pHtml = p.innerHTML, pHref = p.href;
-  p.innerHTML = o.innerHTML; p.href = o.href; o.innerHTML = pHtml; o.href = pHref;
-  const t = document.getElementById('t-linux');
-  if (t) selectTab(t);
-}
-
-function selectTab(t) {
-  for (const b of t.parentElement.children) {
-    const on = b === t;
-    b.setAttribute('aria-selected', on);
-    document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+if (linux) {
+  for (const row of document.querySelectorAll('.dl')) {
+    const p = row.querySelector('[data-dl=primary]'), o = row.querySelector('[data-dl=other]');
+    [p.innerHTML, o.innerHTML] = [o.innerHTML, p.innerHTML];
+    [p.href, o.href] = [o.href, p.href];
   }
+  const commands = document.getElementById('linux');
+  if (commands) commands.open = true;
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[role=tab]');
-  if (t) selectTab(t);
   const c = e.target.closest('.copy');
   if (c) {
     const txt = [...c.parentElement.childNodes].filter(n => n !== c).map(n => n.textContent).join('')
@@ -33,12 +25,11 @@ document.addEventListener('click', e => {
       .catch(() => { c.textContent = 'Select and copy'; });
   }
 });
-document.addEventListener('keydown', e => {
-  const t = e.target.closest?.('[role=tab]');
-  if (!t || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-  const n = (e.key === 'ArrowRight' ? t.nextElementSibling : t.previousElementSibling) || t;
-  selectTab(n); n.focus();
-});
+// A line under the header once the page has scrolled.
+const nav = document.querySelector('.nav');
+const onScroll = () => nav.classList.toggle('stuck', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 // Light and dark mode: follows the system until the visitor picks one.
 const root = document.documentElement, themeBtn = document.getElementById('theme');
@@ -62,31 +53,13 @@ const io = new IntersectionObserver(es => {
 }, { threshold: .15 });
 for (const el of document.querySelectorAll('.rv')) io.observe(el);
 
-// Faint drifting figures behind the hero, like the app's header. One column
-// per ~120 px so the columns never overlap on narrow screens.
-function drawFigures(el) {
-  const cols = Math.max(3, Math.min(10, Math.floor(el.clientWidth / 120)));
-  if (+el.dataset.cols === cols) return;
-  el.dataset.cols = cols;
-  let h = '';
-  for (let c = 0; c < cols; c++) {
-    let s = '';
-    for (let r = 0; r < 40; r++) s += (Math.random() * 999).toFixed(2).padStart(6, '0') + '<br>';
-    h += `<div style="animation-duration:${50 + (c * 7) % 23}s;animation-delay:-${c * 5}s">${s}${s}</div>`;
-  }
-  el.innerHTML = h;
-}
-const figures = document.querySelectorAll('[data-figures]');
-const figuresObserver = new ResizeObserver(() => figures.forEach(drawFigures));
-figures.forEach(el => figuresObserver.observe(el));
-
-// Latest version number next to "Free to use".
+// Latest version number under the first download buttons.
 fetch('https://api.github.com/repos/meetocode/ledgerly/releases/latest')
   .then(r => r.ok ? r.json() : null)
   .then(j => {
     const v = j && typeof j.tag_name === 'string' && /^v\d+\.\d+\.\d+$/.test(j.tag_name) ? j.tag_name : '';
     const el = document.getElementById('ver');
-    if (v && el) el.textContent = ` · Latest version ${v}`;
+    if (v && el) el.textContent = ` Latest version ${v.slice(1)}.`;
   })
   .catch(() => {});
 }

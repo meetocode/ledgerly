@@ -1,82 +1,80 @@
 <div align="center">
 
+<img src="assets/logo.png" alt="Ledgerly" width="64" height="64"><br>
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Ledgerly. Every cent, accounted for. A personal finance tracker for Windows, Linux and iPhone." width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/headline-dark.svg">
+  <img src="assets/headline-light.svg" alt="Know where your money goes." width="780">
 </picture>
 
-<a href="https://github.com/meetocode/ledgerly/releases/latest"><img src="https://img.shields.io/github/v/release/meetocode/ledgerly?style=flat-square&label=release&color=AD8526" alt="Latest release"></a>
-<img src="https://img.shields.io/badge/platforms-Windows%20%C2%B7%20Linux%20%C2%B7%20iPhone-0F1B33?style=flat-square" alt="Platforms: Windows, Linux, iPhone">
-<a href="LICENSE"><img src="https://img.shields.io/badge/licence-free%20to%20use-0F1B33?style=flat-square" alt="Licence: free to use"></a>
-<a href="https://meetocode.github.io/ledgerly/"><img src="https://img.shields.io/badge/website-meetocode.github.io%2Fledgerly-0F1B33?style=flat-square" alt="Website: meetocode.github.io/ledgerly"></a>
+Ledgerly turns bank statements and receipts into a clear picture of every month.<br>
+Free for Windows, Linux and iPhone.
+
+<a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows-light.svg" alt="Download for Windows" width="272"></picture></a>
+<a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-linux-x64.tar.gz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-linux-dark.svg"><img src="assets/download-linux-light.svg" alt="Download for Linux" width="272"></picture></a>
+<a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-unsigned.ipa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-iphone-dark.svg"><img src="assets/download-iphone-light.svg" alt="Download for iPhone" width="272"></picture></a>
+
+<a href="https://meetocode.github.io/ledgerly/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dashboard-dark.webp">
+  <img src="assets/dashboard-light.webp" alt="The Dashboard in Ledgerly: what is left over, what went out, net worth, six months in bars and where the money went. The figures are examples." width="880">
+</picture></a>
 
 </div>
 
-## Download
+<table>
+<tr>
+<td width="33%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/transactions-dark.webp"><img src="assets/transactions-light.webp" alt="Transactions with their categories"></picture>
+<br><b>Statements, sorted</b><br>
+Drop in a CSV from your bank. Shops are recognised and categories picked.
+</td>
+<td width="33%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/budgets-dark.webp"><img src="assets/budgets-light.webp" alt="A month's spending against its cap"></picture>
+<br><b>Budgets that warn you</b><br>
+A cap for the month, and what is left for each day.
+</td>
+<td width="33%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/goals-dark.webp"><img src="assets/goals-light.webp" alt="Goals and how on track each one is"></picture>
+<br><b>Goals that add up</b><br>
+What each one takes, from your real spending.
+</td>
+</tr>
+</table>
 
-[Release notes](https://github.com/meetocode/ledgerly/releases/latest) · [All releases](https://github.com/meetocode/ledgerly/releases)
+Also: subscriptions, receipts read for you, transfers, a feed about your money, levels and badges, and five themes. [See it all on the website](https://meetocode.github.io/ledgerly/) · [What's new](https://meetocode.github.io/ledgerly/releases.html)
 
-<p>
-  <a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-Setup.exe"><img src="assets/download-windows.svg" alt="Download for Windows" width="272"></a>
-  <a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-linux-x64.tar.gz"><img src="assets/download-linux.svg" alt="Download for Linux" width="272"></a>
-  <a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-unsigned.ipa"><img src="assets/download-iphone.svg" alt="Download for iPhone" width="272"></a>
-</p>
+## Set up
 
-| | Platform | File | What it is |
-|:-:|---|---|---|
-| <img src="assets/icon-windows.svg" width="20" alt=""> | **Windows** | [`Ledgerly-Setup.exe`](https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-Setup.exe) | Installer. No administrator rights needed. |
-| <img src="assets/icon-windows.svg" width="20" alt=""> | **Windows** | [`Ledgerly-windows-x64-portable.zip`](https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-windows-x64-portable.zip) | Portable. Unzip and run, nothing to install. |
-| <img src="assets/icon-linux.svg" width="20" alt=""> | **Linux** | [`Ledgerly-linux-x64.tar.gz`](https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-linux-x64.tar.gz) | 64-bit build for Debian, Ubuntu and similar. |
-| <img src="assets/icon-apple.svg" width="20" alt=""> | **iPhone** | [`Ledgerly-unsigned.ipa`](https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-unsigned.ipa) | Unsigned app. Install it with Sideloadly. |
-
-## What's inside
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/features-dark.svg">
-  <img src="assets/features-light.svg" alt="Ledgerly features: see where you stand; every account in one place; import bank statements; categories, sorted for you; transfers between accounts; budgets and a monthly cap; insights from your own data; XP, levels and achievements; find anything; four themes, light or dark; the same ledger on every device, synced through Ledgerly Cloud" width="880">
-</picture>
-
-## Your account and data
-
-Ledgerly keeps your ledger in your Ledgerly Cloud account, so you can sign in on your computer or iPhone and see the same accounts, transactions and budgets. Ledgerly Cloud also works out your Insights and XP.
-
-- **You need an internet connection.** There's no offline mode. While you're offline, Ledgerly shows a notice with **Try again**.
-- **Sign up with a username, a password and an authenticator app.** No email is needed. Every sign-in asks for your password and a code from the app (Google Authenticator, Microsoft Authenticator, 2FAS, 1Password and others work). Save the 10 backup codes you're shown: each one signs you in once if you lose your phone, and one resets a forgotten password.
-- **How it's protected.** The app talks to Ledgerly Cloud over an encrypted connection, and the text in your ledger is encrypted where it's stored. Ledgerly Cloud reads your ledger to work out Insights and XP, so it isn't end-to-end encrypted.
-- **Receipts and screenshots.** On Add transaction you can upload a receipt photo or a banking-app screenshot (or scan one with the camera on iPhone). Ledgerly Cloud reads the image in memory, fills in the amount, shop and date for you to check, and deletes it. Images are never stored.
-- **Coming from 0.1.6 or earlier?** Ledgers kept on your device by earlier releases aren't moved to Ledgerly Cloud. Export them as CSV before you update, then import them into your new account.
-
-## Install
+1. **Download and run it.** No administrator rights needed. If Windows warns you, choose **More info**, then **Run anyway**: Ledgerly isn't code-signed yet.
+2. **Make your account** with a username, a password and an authenticator app. No email needed. Save the 10 backup codes you're shown.
+3. **Import a statement**, or add your first receipt.
 
 <details>
-<summary><b>Windows</b></summary>
+<summary><b>Portable zip for Windows, updates and uninstalling</b></summary>
 
-1. Download and run `Ledgerly-Setup.exe`. No administrator rights are needed.
-2. Ledgerly isn't code-signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
-3. Sign up, or sign in if you already have an account.
-4. The installed app keeps itself up to date: it checks once a day (you can turn this off in Settings › About), downloads the update, checks it is genuine, and installs it when you restart or close Ledgerly. The portable zip, Linux and iPhone builds tell you when an update is out and link here.
+[Download the portable zip](https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-windows-x64-portable.zip), unzip it and run `ledgerly.exe`. There is nothing to install.
 
-Uninstalling Ledgerly (Settings › Apps) removes the app and its settings from the computer. Your ledger stays in your Ledgerly Cloud account.
+The installed app keeps itself up to date: it checks once a day (you can turn this off in Settings › About), downloads the update, checks it is genuine, and installs it when you restart or close Ledgerly. The portable zip, Linux and iPhone builds tell you when an update is out and link here.
 
-The portable zip needs no install: unzip it and run `ledgerly.exe`.
+Uninstalling Ledgerly (Settings › Apps) removes the app and its settings from the computer. Your ledger stays in your account.
 
 </details>
 
 <details>
-<summary><b>Linux</b></summary>
+<summary><b>Linux commands</b></summary>
+
+For 64-bit Debian, Ubuntu and similar.
 
 ```bash
-sudo apt install libgtk-3-0 libssl3      # Debian / Ubuntu
+sudo apt install libgtk-3-0 libssl3
 mkdir ledgerly && tar -xzf Ledgerly-linux-x64.tar.gz -C ledgerly
 ./ledgerly/ledgerly
 ```
 
-Then sign up, or sign in if you already have an account.
-
 </details>
 
 <details>
-<summary><b>iPhone</b></summary>
+<summary><b>Putting it on an iPhone with Sideloadly</b></summary>
 
 The iPhone build isn't on the App Store. You install it from a Windows or Mac computer with [Sideloadly](https://sideloadly.io/), which signs it with your own Apple ID.
 
@@ -86,6 +84,20 @@ The iPhone build isn't on the App Store. You install it from a Windows or Mac co
 4. With a free Apple ID the app stops opening after 7 days. Install it again the same way.
 
 Deleting the app from the iPhone doesn't delete your ledger. Install it again and sign in.
+
+</details>
+
+## Your account and data
+
+Your ledger is kept in your own Ledgerly Cloud account, so it is there on every device you sign in on. The app talks to Ledgerly Cloud over an encrypted connection, and the text in your ledger is encrypted where it is stored. Ledgerly Cloud reads it to work out your figures, so it isn't end-to-end encrypted. Ledgerly needs an internet connection.
+
+<details>
+<summary><b>Signing in, backup codes and receipts</b></summary>
+
+- **Every sign-in asks for your password and a code** from your authenticator app (Google Authenticator, Microsoft Authenticator, 2FAS, 1Password and others work).
+- **Each backup code works once.** It signs you in if you lose your phone, or resets a forgotten password. Accounts have no email, so the codes are the only way back in.
+- **Receipts and screenshots are never stored.** Ledgerly Cloud reads the image in memory, fills in the amount, shop and date for you to check, and deletes it.
+- **Coming from 0.1.6 or earlier?** Ledgers kept on your device by those releases aren't moved to Ledgerly Cloud. Export them as CSV before you update, then import them into your new account.
 
 </details>
 
