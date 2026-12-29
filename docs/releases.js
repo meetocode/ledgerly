@@ -12,10 +12,10 @@ let releases = [], kindFilter = 'all', query = '';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const kindOf = h => /^(new|feature)/i.test(h) ? 'new' : /^(improv|changed)/i.test(h) ? 'imp' : /^fix/i.test(h) ? 'fix' : 'etc';
-const label = h => /^feature/i.test(h) ? 'New' : h;
+const label = h => ({new: 'New', imp: 'Improved', fix: 'Fixed'}[kindOf(h)] || h);
 const ver = t => t.replace(/^v/, '');
 const anchor = t => 'v' + ver(t).replace(/\./g, '-');
-const fmtDate = iso => new Date(iso).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+const fmtDate = iso => new Date(iso).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
 // Inline Markdown down to plain text: links, bold, italics, code.
 const plain = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*|__|`/g, '').replace(/(^|\s)[*_]([^*_]+)[*_](?=\s|$|[.,;:])/g, '$1$2').trim();
 
@@ -49,11 +49,11 @@ function draw() {
     const ents = r.items.filter(e => (kindFilter === 'all' || kindOf(e.section) === kindFilter) && (!q || e.text.toLowerCase().includes(q)));
     n += ents.length;
     if (!ents.length) return '';
-    return `<section class="grp" id="${anchor(r.tag)}"><div><h2><a href="#${anchor(r.tag)}">${esc(ver(r.tag))}</a></h2><span class="date">${fmtDate(r.date)}</span>
-      <a class="gh" href="${esc(r.url)}">Downloads</a></div>
-      <div>${ents.map(e => `<div class="ent"><span class="tag ${kindOf(e.section)}">${esc(label(e.section))}</span><p>${itemHtml(e.text, query)}</p></div>`).join('')}</div></section>`;
+    return `<section class="rel" id="${anchor(r.tag)}"><div><h2><a href="#${anchor(r.tag)}">${esc(ver(r.tag))}</a></h2><p class="sm">${fmtDate(r.date)}</p>
+      <a class="lk" href="${esc(r.url)}">Downloads</a></div>
+      <div class="cd">${ents.map(e => `<div class="it"><span class="pl ${kindOf(e.section)}">${esc(label(e.section))}</span><p>${itemHtml(e.text, query)}</p></div>`).join('')}</div></section>`;
   }).join('');
-  log.innerHTML = html || '<p class="state">Nothing matches. Try another word.</p>';
+  log.innerHTML = html || '<div class="cd em"><h2>Nothing matches</h2><p>Try another word.</p></div>';
   count.textContent = `${n} change${n === 1 ? '' : 's'}`;
 }
 
@@ -67,13 +67,14 @@ function show(list) {
 }
 
 function fail() {
-  log.innerHTML = '<p class="state">Couldn\'t load the release notes right now. <a href="https://github.com/meetocode/ledgerly/releases">See them on GitHub</a>.</p>';
+  log.innerHTML = '<div class="cd em"><h2>Couldn’t load the release notes</h2><p><a href="https://github.com/meetocode/ledgerly/releases">See them on GitHub</a></p></div>';
   count.textContent = '';
 }
 
-document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+const kinds = document.querySelectorAll('.kinds button');
+kinds.forEach(c => c.addEventListener('click', () => {
   kindFilter = c.dataset.k;
-  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+  kinds.forEach(x => x.setAttribute('aria-pressed', x === c));
   if (releases.length) draw();
 }));
 input.addEventListener('input', () => { query = input.value.trim(); if (releases.length) draw(); });

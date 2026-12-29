@@ -10,13 +10,13 @@
 Ledgerly turns bank statements and receipts into a clear picture of every month.<br>
 Free for Windows, Linux and iPhone.
 
-<a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows-light.svg" alt="Download for Windows" width="272"></picture></a>
-<a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-linux-x64.tar.gz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-linux-dark.svg"><img src="assets/download-linux-light.svg" alt="Download for Linux" width="272"></picture></a>
-<a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-unsigned.ipa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-iphone-dark.svg"><img src="assets/download-iphone-light.svg" alt="Download for iPhone" width="272"></picture></a>
+<a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-Setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows-light.svg" alt="Download for Windows" width="264"></picture></a>
+<a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-linux-x64.tar.gz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-linux-dark.svg"><img src="assets/download-linux-light.svg" alt="Download for Linux" width="264"></picture></a>
+<a href="https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-unsigned.ipa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-iphone-dark.svg"><img src="assets/download-iphone-light.svg" alt="Download for iPhone" width="264"></picture></a>
 
 <a href="https://meetocode.github.io/ledgerly/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dashboard-dark.webp">
-  <img src="assets/dashboard-light.webp" alt="The Dashboard in Ledgerly: what is left over, what went out, net worth, six months in bars and where the money went. The figures are examples." width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.webp">
+  <img src="assets/overview-light.webp" alt="The Overview in Ledgerly: what is left over this month, six months in bars, where the money went and the latest transactions. The figures are examples." width="880">
 </picture></a>
 
 </div>
@@ -24,24 +24,45 @@ Free for Windows, Linux and iPhone.
 <table>
 <tr>
 <td width="33%" valign="top">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/transactions-dark.webp"><img src="assets/transactions-light.webp" alt="Transactions with their categories"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/statements-dark.webp"><img src="assets/statements-light.webp" alt="Three lines of a bank statement, named and sorted into categories"></picture>
 <br><b>Statements, sorted</b><br>
 Drop in a CSV from your bank. Shops are recognised and categories picked.
 </td>
 <td width="33%" valign="top">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/budgets-dark.webp"><img src="assets/budgets-light.webp" alt="A month's spending against its cap"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/budget-dark.webp"><img src="assets/budget-light.webp" alt="What is left of the month’s cap, and how much that is a day"></picture>
 <br><b>Budgets that warn you</b><br>
 A cap for the month, and what is left for each day.
 </td>
 <td width="33%" valign="top">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/goals-dark.webp"><img src="assets/goals-light.webp" alt="Goals and how on track each one is"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/goal-dark.webp"><img src="assets/goal-light.webp" alt="What a holiday takes a month, and what is still left"></picture>
 <br><b>Goals that add up</b><br>
 What each one takes, from your real spending.
 </td>
 </tr>
 </table>
 
-Also: subscriptions, receipts read for you, transfers, a feed about your money, levels and badges, and five themes. [See it all on the website](https://meetocode.github.io/ledgerly/) · [What's new](https://meetocode.github.io/ledgerly/releases.html)
+Also: subscriptions, receipts read for you, transfers, a feed about your money, levels and badges, in light and dark. [See it all on the website](https://meetocode.github.io/ledgerly/) · [What's new](https://meetocode.github.io/ledgerly/releases.html)
+
+<details>
+<summary><b>See Transactions</b></summary><br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/transactions-dark.webp"><img src="assets/transactions-light.webp" alt="Transactions in Ledgerly. The figures are examples." width="880"></picture>
+
+</details>
+
+<details>
+<summary><b>See Budgets</b></summary><br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/budgets-dark.webp"><img src="assets/budgets-light.webp" alt="Budgets in Ledgerly. The figures are examples." width="880"></picture>
+
+</details>
+
+<details>
+<summary><b>See Goals</b></summary><br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/goals-dark.webp"><img src="assets/goals-light.webp" alt="Goals in Ledgerly. The figures are examples." width="880"></picture>
+
+</details>
 
 ## Set up
 
@@ -54,7 +75,7 @@ Also: subscriptions, receipts read for you, transfers, a feed about your money, 
 
 [Download the portable zip](https://github.com/meetocode/ledgerly/releases/latest/download/Ledgerly-windows-x64-portable.zip), unzip it and run `ledgerly.exe`. There is nothing to install.
 
-The installed app keeps itself up to date: it checks once a day (you can turn this off in Settings › About), downloads the update, checks it is genuine, and installs it when you restart or close Ledgerly. The portable zip, Linux and iPhone builds tell you when an update is out and link here.
+The installed app keeps itself up to date: it checks once a day (you can turn this off in Profile › About), downloads the update, checks it is genuine, and installs it when you restart or close Ledgerly. The portable zip, Linux and iPhone builds tell you when an update is out and link here.
 
 Uninstalling Ledgerly (Settings › Apps) removes the app and its settings from the computer. Your ledger stays in your account.
 
